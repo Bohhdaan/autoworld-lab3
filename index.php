@@ -2,8 +2,17 @@
 
 $page = 'main';
 
-if (isset($_GET['action']) && $_GET['action'] == 'about') {
-    $page = 'about';
+$allowedPages = [
+    'about',
+    'registration',
+    'registration_success'
+];
+
+if (
+    isset($_GET['action']) &&
+    in_array($_GET['action'], $allowedPages)
+) {
+    $page = $_GET['action'];
 }
 
 ?>
@@ -14,7 +23,9 @@ if (isset($_GET['action']) && $_GET['action'] == 'about') {
 
     <?php include 'layout/left_menu.php'; ?>
 
-    <?php include "views/$page.php"; ?>
+    <main class="content">
+        <?php include "views/$page.php"; ?>
+    </main>
 
     <?php include 'layout/right_menu.php'; ?>
 
